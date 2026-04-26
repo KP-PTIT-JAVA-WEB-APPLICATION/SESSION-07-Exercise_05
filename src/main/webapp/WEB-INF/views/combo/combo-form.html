@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: main('Tạo Siêu Combo RikkeiFood', ~{::mainContent})}">
+<body>
+<th:block th:fragment="mainContent">
+    <div class="container">
+        <h2 class="title">🍔 Tạo Siêu Combo</h2>
+
+        <div th:if="${error != null}" class="alert alert-danger" th:text="'⚠️ ' + ${error}"></div>
+
+        <form th:action="@{/merchant/combo/save}" method="post" enctype="multipart/form-data" th:object="${combo}">
+
+            <div class="form-group">
+                <label for="comboName">Tên Combo:</label>
+                <input type="text" id="comboName" name="comboName" class="form-control" th:field="*{comboName}" placeholder="VD: Combo Gà rán & Pepsi cuối tuần" required>
+            </div>
+
+            <div class="form-group">
+                <label>Chọn món ăn (Ít nhất 2 món):</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item" th:each="food : ${availableFoods}">
+                        <input type="checkbox" name="itemList" th:value="${food}">
+                        <span th:text="${food}"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="bannerFile">Tải lên Banner quảng cáo (Max 10MB):</label>
+                <input type="file" id="bannerFile" name="bannerFile" class="form-control" accept="image/*" required>
+            </div>
+
+            <button type="submit" class="btn">🚀 Tạo Combo Ngay</button>
+        </form>
+    </div>
+</th:block>
+</body>
+</html>

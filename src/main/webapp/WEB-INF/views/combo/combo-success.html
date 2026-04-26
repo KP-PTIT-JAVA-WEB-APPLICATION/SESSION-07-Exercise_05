@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: main('Tạo Thành Công', ~{::mainContent})}">
+<body>
+<th:block th:fragment="mainContent">
+    <div class="container">
+        <h2 class="title" style="color: var(--secondary);">🎉 Tạo Thành Công!</h2>
+
+        <div class="alert alert-success">
+            ✅ Siêu Combo của bạn đã được hệ thống ghi nhận.
+        </div>
+
+        <ul class="detail-list">
+            <li><strong>Tên Combo:</strong> <span th:text="${combo.comboName}"></span></li>
+            <li>
+                <strong>Các món ăn:</strong>
+                <ul style="padding-left: 145px; margin-top: -24px; color: #555; list-style: none;">
+                    <li style="border: none; padding: 4px 0;" th:each="item : ${combo.itemList}" th:text="'✔️ ' + ${item}"></li>
+                </ul>
+            </li>
+            <li><strong>Đường dẫn Banner:</strong> <br><code th:text="${combo.bannerPath}"></code></li>
+        </ul>
+
+        <a th:href="@{/merchant/combo/add}" class="btn">Tạo thêm Combo khác</a>
+    </div>
+</th:block>
+</body>
+</html>

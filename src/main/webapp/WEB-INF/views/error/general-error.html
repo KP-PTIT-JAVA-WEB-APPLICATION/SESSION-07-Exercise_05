@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: main('Lỗi Hệ Thống', ~{::mainContent})}">
+<body>
+<th:block th:fragment="mainContent">
+    <div class="container" style="text-align: center;">
+        <h2 class="title">🛠️ Lỗi Hệ Thống</h2>
+
+        <div class="alert alert-danger" th:text="${errorMessage}">
+            Đã có lỗi xảy ra trong quá trình xử lý.
+        </div>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/1008/1008906.png" alt="System Error" style="width: 100px; margin-bottom: 25px; opacity: 0.8;">
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 15px;">
+            Xin lỗi vì sự bất tiện này. Đội ngũ kỹ thuật đang xử lý vấn đề.
+        </p>
+
+        <a th:href="@{/merchant/combo/add}" class="btn btn-secondary">Thử lại ngay</a>
+    </div>
+</th:block>
+</body>
+</html>

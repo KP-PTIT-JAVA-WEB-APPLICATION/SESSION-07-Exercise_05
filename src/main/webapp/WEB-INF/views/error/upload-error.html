@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: main('Lỗi Tải File', ~{::mainContent})}">
+<body>
+<th:block th:fragment="mainContent">
+    <div class="container" style="text-align: center;">
+        <h2 class="title">⚠️ Lỗi Tải Lên</h2>
+
+        <div class="alert alert-danger" th:text="${errorMessage}">
+            Dung lượng file vượt mức cho phép.
+        </div>
+
+        <img src="https://cdn-icons-png.flaticon.com/512/2748/2748558.png" alt="Error Icon" style="width: 100px; margin-bottom: 25px;">
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 15px;">
+            Vui lòng nén ảnh hoặc chọn một bức ảnh khác có dung lượng nhỏ hơn <strong>10MB</strong> nhé.
+        </p>
+
+        <a th:href="@{/merchant/combo/add}" class="btn">Quay lại trang tạo Combo</a>
+    </div>
+</th:block>
+</body>
+</html>

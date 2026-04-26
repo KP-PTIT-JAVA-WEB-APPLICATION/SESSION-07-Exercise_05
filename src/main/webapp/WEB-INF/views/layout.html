@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="main(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">RikkeiFood</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <a th:href="@{/merchant/combo/add}" class="nav-logo">
+            🍔 <span>Rikkei</span>Food
+        </a>
+        <ul class="nav-menu">
+            <li><a th:href="@{/merchant/combo/add}" class="nav-link active">Tạo Combo</a></li>
+            <li><a href="#" class="nav-link">Danh sách</a></li>
+            <li><a href="#" class="nav-link">Cài đặt</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="main-wrapper">
+    <th:block th:replace="${content}"></th:block>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 RikkeiFood. Đã đăng ký bản quyền.</p>
+</footer>
+</body>
+</html>
